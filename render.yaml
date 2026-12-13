@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: snaptube-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true

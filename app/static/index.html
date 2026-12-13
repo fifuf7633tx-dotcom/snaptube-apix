@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapTube API</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--card:#f4f4f4;--ac:#ffbb00}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee;--card:#1e1e1e}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 4px}.sub{opacity:.7;margin:0 0 24px}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:0 0 16px}
+code{font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #8885;background:var(--bg);color:var(--fg);font-size:16px}
+button{margin-top:8px;padding:12px 20px;border:0;border-radius:8px;background:var(--ac);font-weight:600;cursor:pointer}
+pre{overflow:auto;max-height:360px;font-size:13px;background:var(--bg);padding:12px;border-radius:8px}
+</style></head><body><main>
+<h1>SnapTube API</h1><p class="sub">ভিডিও/অডিও লিংক ও ফরম্যাট বের করার JSON API</p>
+<div class="card"><b>পরীক্ষা করুন</b>
+<input id="u" placeholder="ভিডিও লিংক পেস্ট করুন"><input id="k" placeholder="API key (থাকলে)" style="margin-top:8px">
+<button onclick="go()">Extract</button><pre id="o">—</pre></div>
+<div class="card"><b>Endpoints</b><br><br>
+<code>GET /api/extract?url=…</code><br><code>GET /api/search?q=…&amp;limit=20</code><br>
+<code>GET /api/playlist?url=…</code><br><code>GET /api/download?url=&lt;direct link&gt;&amp;filename=…</code><br>
+<code>GET /health</code> · <a href="/docs">/docs</a> (Swagger)</div>
+<script>
+async function go(){const o=document.getElementById('o');o.textContent='...';
+const h={};const k=document.getElementById('k').value;if(k)h['X-API-Key']=k;
+try{const r=await fetch('/api/extract?url='+encodeURIComponent(document.getElementById('u').value),{headers:h});
+o.textContent=JSON.stringify(await r.json(),null,2)}catch(e){o.textContent=String(e)}}
+</script></main></body></html>

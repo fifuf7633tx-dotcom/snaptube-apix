@@ -1,0 +1,17 @@
+# yt-dlp breaks when sites change; this bumps it weekly via PR.
+name: Bump yt-dlp
+on:
+  schedule: [{ cron: "0 3 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -U yt-dlp
+          V=$(pip show yt-dlp | awk '/^Version/{print $2}')
+          sed -i "s/^yt-dlp.*/yt-dlp>=$V/" requirements.txt
+      - uses: peter-evans/create-pull-request@v7
+        with: { title: "Bump yt-dlp", branch: bump-ytdlp, commit-message: "Bump yt-dlp" }

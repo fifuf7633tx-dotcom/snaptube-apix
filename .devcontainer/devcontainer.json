@@ -1,0 +1,9 @@
+{
+  "name": "SnapTube API",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": { "ghcr.io/devcontainers/features/ffmpeg:1": {} },
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > /tmp/api.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "SnapTube API", "onAutoForward": "openBrowser" } }
+}
